@@ -1,0 +1,30 @@
+[ 
+  { 
+    "id": 1, 
+    "nom": "GHARIANI", 
+    "prenom": "Ons", 
+    "email": "ons@gmail.com", 
+    "photo": "/assets/images/ons.jpg" 
+  }, 
+  { 
+    "id": 2, 
+    "nom": "GHARIANI", 
+    "prenom": "Yosser", 
+    "email": "yosser@gmail.com", 
+    "photo": "/assets/images/yosser.jpg" 
+  },
+    { 
+        "id": 3, 
+        "nom": "KESKES", 
+        "prenom": "Sahar", 
+        "email": "sahar@gmail.com", 
+        "photo": "/assets/images/sahar.jpg" 
+    } ,
+    { 
+        "id": 4, 
+        "nom": "GHARIANI", 
+        "prenom": "Abdessattar", 
+        "email": "abdessattar@gmail.com", 
+        "photo": "/assets/images/abdessattar.jpg" 
+    } 
+]
