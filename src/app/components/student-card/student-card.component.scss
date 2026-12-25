@@ -1,0 +1,40 @@
+student-card { 
+  margin: 0; 
+  border-radius: 12px; 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07); 
+  border: 1px solid #eeeeee; 
+} 
+ 
+.student-card-content { 
+  display: flex; 
+  align-items: center; 
+  padding: 16px; 
+  gap: 14px; 
+} 
+ 
+.student-avatar { 
+  width: 58px; 
+  height: 58px; 
+  flex-shrink: 0; 
+  img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+  } 
+} 
+ 
+.student-info { 
+  flex: 1; 
+  min-width: 0; 
+  ion-card-title { 
+    font-size: 16px; 
+    font-weight: 600; 
+    color: #263238; 
+    margin-bottom: 8px; 
+  } 
+} 
+ 
+ion-button { 
+  color: #3880ff; 
+  flex-shrink: 0; 
+} 

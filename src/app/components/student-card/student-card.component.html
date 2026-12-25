@@ -1,0 +1,22 @@
+<ion-card class="student-card">
+  <ion-card-content class="student-card-content">
+    <!-- Section 1 : Photo de l'étudiant -->
+    <ion-avatar class="student-avatar">
+      <img [src]="student.photo" [alt]="student.prenom + ' ' + student.nom" />
+    </ion-avatar>
+
+    <!-- Section 2 : Informations de l'étudiant -->
+    <div class="student-info">
+      <h2>{{ student.prenom }} {{ student.nom }}</h2>
+    </div>
+
+    <!-- Section 3 : Contact -->
+    <ion-button
+      fill="clear"
+      [href]="'mailto:' + student.email"
+      aria-label="Envoyer un e-mail"
+    >
+      <ion-icon slot="icon-only" name="mail-outline"></ion-icon>
+    </ion-button>
+  </ion-card-content>
+</ion-card>
