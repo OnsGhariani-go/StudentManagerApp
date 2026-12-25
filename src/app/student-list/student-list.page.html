@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Liste des étudiants</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding student-list-content">
+  <ion-grid class="student-grid">
+    <ion-row>
+      @for (student of (students$ | async) ?? []; track student.id) {
+        <ion-col size="12" size-md="6" size-xl="4">
+          <app-student-card [student]="student"></app-student-card>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>
