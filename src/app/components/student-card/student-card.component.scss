@@ -1,40 +1,54 @@
-student-card { 
-  margin: 0; 
-  border-radius: 12px; 
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07); 
-  border: 1px solid #eeeeee; 
-} 
- 
-.student-card-content { 
-  display: flex; 
-  align-items: center; 
-  padding: 16px; 
-  gap: 14px; 
-} 
- 
-.student-avatar { 
-  width: 58px; 
-  height: 58px; 
-  flex-shrink: 0; 
-  img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-  } 
-} 
- 
-.student-info { 
-  flex: 1; 
-  min-width: 0; 
-  ion-card-title { 
-    font-size: 16px; 
-    font-weight: 600; 
-    color: #263238; 
-    margin-bottom: 8px; 
-  } 
-} 
- 
-ion-button { 
-  color: #3880ff; 
-  flex-shrink: 0; 
-} 
+.student-card {
+  margin: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #18202c;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.student-card-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.student-avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8eef7;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #18202c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-email {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: #5a677a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
