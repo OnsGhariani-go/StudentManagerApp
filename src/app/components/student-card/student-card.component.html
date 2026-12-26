@@ -2,7 +2,7 @@
   <ion-card-content class="student-card-content">
     <!-- Section 1 : Photo de l'étudiant -->
     <ion-avatar class="student-avatar">
-      <img [src]="student.photo" [alt]="student.prenom + ' ' + student.nom" />
+      <img [src]="student.photo || 'assets/default-avatar.png'" [alt]="student.prenom + ' ' + student.nom" />
     </ion-avatar>
 
     <!-- Section 2 : Informations de l'étudiant -->
