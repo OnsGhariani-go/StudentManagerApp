@@ -6,12 +6,13 @@ export const routes: Routes = [
     loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
   },
   {
+    path: 'student-list',
+    loadComponent: () =>
+      import('./student-list/student-list.page').then((m) => m.StudentListPage),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
-  },
-  {
-    path: 'student-list',
-    loadComponent: () => import('./student-list/student-list.page').then((m) => m.StudentListPage),
-  },
+  }
 ];
