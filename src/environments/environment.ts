@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  dataurl: 'http://localhost:3000',
 };
 
 /*
