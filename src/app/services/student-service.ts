@@ -10,4 +10,7 @@ export class StudentService {
    getStudents(): Observable<Student[]> { 
     return this.http.get<Student[]>(this.dataUrl); 
    } 
+    addStudent(student: Omit<Student, 'id'>): Observable<Student> { 
+        return this.http.post<Student>(this.dataUrl, student); 
+    }
 } 
