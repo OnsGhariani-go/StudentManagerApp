@@ -1,0 +1,83 @@
+<ion-header class="modal-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button
+        fill="clear"
+        aria-label="Fermer la fenêtre"
+        (click)="closeModal()"
+      >
+        <ion-icon slot="icon-only" name="arrow-back-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Ajouter un étudiant</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button
+        fill="clear"
+        aria-label="Enregistrer l'étudiant"
+        [disabled]="studentForm.invalid || isSaving"
+        (click)="saveStudent()"
+      >
+        <ion-icon slot="icon-only" name="save-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding modal-content">
+  <form [formGroup]="studentForm" class="student-form" novalidate>
+    <ion-item lines="full" class="form-item">
+      <ion-input
+        label="Nom"
+        labelPlacement="stacked"
+        type="text"
+        formControlName="nom"
+        placeholder="Ex. Ghariani"
+        required
+      ></ion-input>
+    </ion-item>
+    @if (studentForm.controls.nom.touched && studentForm.controls.nom.hasError('required')) {
+      <ion-note color="danger" class="error-note">
+        Le nom est obligatoire.
+      </ion-note>
+    }
+
+    <ion-item lines="full" class="form-item">
+      <ion-input
+        label="Prénom"
+        labelPlacement="stacked"
+        type="text"
+        formControlName="prenom"
+        placeholder="Ex. Ons"
+        required
+      ></ion-input>
+    </ion-item>
+    @if (studentForm.controls.prenom.touched && studentForm.controls.prenom.hasError('required')) {
+      <ion-note color="danger" class="error-note">
+        Le prénom est obligatoire.
+      </ion-note>
+    }
+
+    <ion-item lines="full" class="form-item">
+      <ion-input
+        label="Adresse e-mail"
+        labelPlacement="stacked"
+        type="email"
+        formControlName="email"
+        helperText="Format attendu : prenom.nom@exemple.tn"
+        placeholder="prenom.nom@exemple.tn"
+        required
+      ></ion-input>
+    </ion-item>
+    @if (studentForm.controls.email.touched && studentForm.controls.email.invalid) {
+      <ion-note color="danger" class="error-note">
+        @if (studentForm.controls.email.hasError('required')) {
+          L'adresse e-mail est obligatoire.
+        } @else {
+          Veuillez saisir une adresse e-mail valide (ex. prenom.nom@exemple.tn).
+        }
+      </ion-note>
+    }
+  </form>
+</ion-content>
