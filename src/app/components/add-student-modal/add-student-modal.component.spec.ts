@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import{beforeEach,it,expect,describe} from 'vitest';
 import { AddStudentModalComponent } from './add-student-modal.component';
 
 describe('AddStudentModalComponent', () => {
