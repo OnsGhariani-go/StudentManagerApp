@@ -5,6 +5,7 @@ import {
   personAddOutline,
   mailOutline, 
   arrowBackOutline,
+  saveOutline,
 } from 'ionicons/icons'; 
  
 export function registerAppIcons(): void { 
@@ -13,6 +14,8 @@ export function registerAppIcons(): void {
     'list-outline' : listOutline,  
     'person-add-outline' : personAddOutline,
     'mail-outline' : mailOutline,
-    'arrow-back-outline' : arrowBackOutline
+    'arrow-back-outline' : arrowBackOutline,
+    'save-outline' : saveOutline,
+
   }); 
 } 
