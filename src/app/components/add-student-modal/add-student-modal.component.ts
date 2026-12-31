@@ -3,12 +3,13 @@ import { NgForm } from '@angular/forms';
 import { ModalController ,ActionSheetController} from '@ionic/angular'; 
 import { Student } from '../../models/student.model';
 import{Camera} from '@capacitor/camera';
+import{IonLabel} from '@ionic/angular';
 
 @Component({
   selector: 'app-add-student-modal',
   templateUrl: './add-student-modal.component.html',
   styleUrls: ['./add-student-modal.component.scss'],
-  imports: [],
+  imports: [IonLabel],
 })
 export class AddStudentModalComponent{
   constructor(){}
