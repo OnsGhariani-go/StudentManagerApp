@@ -1,7 +1,8 @@
-import { Component,inject } from '@angular/core';
+import { Component,inject} from '@angular/core';
 import { NgForm } from '@angular/forms'; 
-import { ModalController } from '@ionic/angular'; 
+import { ModalController ,ActionSheetController} from '@ionic/angular'; 
 import { Student } from '../../models/student.model';
+import{Camera} from '@capacitor/camera';
 
 @Component({
   selector: 'app-add-student-modal',
@@ -33,6 +34,40 @@ export class AddStudentModalComponent{
     this.student.prenom = this.student.prenom.trim(); 
     this.student.email = this.student.email.trim().toLowerCase(); 
     this.modalCtrl.dismiss(this.student, 'confirm'); 
+  } 
+    private actionSheetCtrl = inject(ActionSheetController);   
+  // Modifier la Photo  
+  async selectImage() { 
+    const sheet = await this.actionSheetCtrl.create({ 
+      header: 'Photo de l\'étudiant', 
+      buttons: [ 
+{text: 'Prendre une photo', icon: 'camera-outline', data: {source: 'camera'}}, 
+{text: 'Choisir dans la galerie', icon: 'images-outline', data: {source: 
+'gallery'}}, 
+      { text: 'Annuler', role: 'cancel' }, 
+      ], 
+    }); 
+    await sheet.present(); 
+    const { data } = await sheet.onDidDismiss<{ source: 'camera' | 'gallery' }>(); 
+    if (!data) return;       
+          
+    try { 
+      const webPath = await this.getWebPath(data.source); 
+      if (webPath) { 
+        this.student.photo = webPath; 
+      } 
+    } catch (error) { 
+      console.error('Erreur lors de la sélection de la photo', error); 
+    }  
+  } 
+  // Ouvre la caméra ou la galerie et renvoie le chemin de l'image 
+  private async getWebPath(source: 'camera' | 'gallery') {  
+    if (source === 'camera') { 
+      const photo = await Camera.takePhoto({ quality: 80 }); 
+      return photo.webPath; 
+    } 
+    const { results } = await Camera.chooseFromGallery({ quality: 80 }); 
+    return results[0]?.webPath; 
   } 
   }
 

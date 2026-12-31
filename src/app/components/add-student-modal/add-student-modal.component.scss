@@ -13,3 +13,10 @@ ion-modal.add-student-modal {
     --color: white; 
   } 
 } 
+.photo-avatar { 
+  width: 64px; 
+  height: 64px; 
+  cursor: pointer; 
+  img { object-fit: cover; } 
+} 
+ 
