@@ -6,6 +6,8 @@ import {
   mailOutline, 
   arrowBackOutline,
   saveOutline,
+  calendarOutline,
+  imagesOutline,
 } from 'ionicons/icons'; 
  
 export function registerAppIcons(): void { 
@@ -16,6 +18,7 @@ export function registerAppIcons(): void {
     'mail-outline' : mailOutline,
     'arrow-back-outline' : arrowBackOutline,
     'save-outline' : saveOutline,
-
+    'calendar-outline' : calendarOutline,
+    'images-outline' : imagesOutline,
   }); 
 } 
