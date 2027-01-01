@@ -6,7 +6,7 @@
         aria-label="Fermer la fenêtre"
         (click)="closeModal()"
       >
-        <ion-icon slot="icon-only" name="arrow-back-circle-outline"></ion-icon>
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
 
@@ -83,11 +83,17 @@
       <ion-avatar 
         class="photo-avatar" 
         (click)="selectImage()">                                        
-        <img [src]="student.photo" /> 
+     <img [src]="student.photo" alt="Photo de l'étudiant" />
       </ion-avatar> 
       <ion-label> 
          Touchez la photo pour la changer  
       </ion-label> 
-</ion-item>     
+</ion-item>
+ @if (photoError) {
+   <ion-note color="danger" class="error-note">{{ photoError }}</ion-note>
+ }
+ @if (saveError) {
+   <ion-note color="danger" class="error-note">{{ saveError }}</ion-note>
+ }
   </form>
 </ion-content>
