@@ -13,6 +13,8 @@ import {
   IonNote,
   ModalController,
 } from '@ionic/angular';
+import { NgForm } from '@angular/forms';
+import { Student } from '../../models/student.model';
 
 @Component({
   selector: 'app-add-student-modal',
@@ -33,29 +35,29 @@ import {
     IonNote,
   ],
 })
-export class AddStudentModalComponent {
-  private fb = inject(FormBuilder);
-  private modalCtrl = inject(ModalController);
-
-  isSaving = false;
-
-  studentForm = this.fb.nonNullable.group({
-    nom: ['', [Validators.required]],
-    prenom: ['', [Validators.required]],
-    email: ['', [Validators.required, Validators.email]],
-  });
-
-  closeModal() {
-    this.modalCtrl.dismiss(null, 'cancel');
-  }
-
-  saveStudent() {
-    if (this.studentForm.invalid) {
-      this.studentForm.markAllAsTouched();
-      return;
-    }
-
-    this.isSaving = true;
-    this.modalCtrl.dismiss(this.studentForm.getRawValue(), 'confirm');
-  }
-}
+export class AddStudentModalComponent { 
+   
+  private modalCtrl = inject(ModalController);  
+  student: Student = { 
+    id: 0, 
+    nom: '', 
+    prenom: '', 
+    email: '', 
+    photo: '/assets/images/default-image.png' 
+  }; 
+ 
+  closeModal() { 
+    this.modalCtrl.dismiss(null, 'cancel'); 
+  } 
+ 
+  saveStudent(form: NgForm) { 
+    if (form.invalid) { 
+      form.control.markAllAsTouched();    
+      return; 
+    } 
+    this.student.nom = this.student.nom.trim(); 
+    this.student.prenom = this.student.prenom.trim(); 
+    this.student.email = this.student.email.trim().toLowerCase(); 
+    this.modalCtrl.dismiss(this.student, 'confirm'); 
+  }  
+} 
