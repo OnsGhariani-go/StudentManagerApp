@@ -35,3 +35,19 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+ion-modal.add-student-modal { 
+ --height: 55%; 
+ --border-radius: 16px; 
+ --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 
+0 0 / 0.1); 
+ 
+ &::part(backdrop) { 
+    background: rgb(209, 213, 219); 
+    opacity: 1;             
+  } 
+
+  ion-toolbar { 
+    --background: rgb(28, 47, 217); 
+    --color: white; 
+  } 
+}
